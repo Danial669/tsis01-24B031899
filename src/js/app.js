@@ -68,7 +68,14 @@
   function initLanguage() {
     Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (btn) {
       btn.addEventListener('click', function () {
-        applyLanguage(btn.getAttribute('data-lang'), true);
+        var chosen = btn.getAttribute('data-lang');
+        applyLanguage(chosen, true);
+        // Keep the address bar in step with the choice, so a reload or a shared link matches what is shown.
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', chosen);
+          window.history.replaceState(null, '', url.toString());
+        } catch (e) { /* ignore */ }
       });
     });
     applyLanguage(pickInitialLang(), false);
@@ -89,7 +96,10 @@
       if (event.target && event.target.tagName === 'A') { setOpen(false); }
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') { setOpen(false); }
+      if (event.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        btn.focus();
+      }
     });
   }
 

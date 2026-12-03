@@ -64,6 +64,9 @@ const FIXES = {
   'T-01': 'Defect: section labels such as "01 / education" stayed English in ru and kk (seen in screenshot t01.png). Added idx.* keys to translations.js and the check for Latin labels.',
   'T-02': 'Same defect as T-01 for kk; check for Latin section labels added to this test.'
 };
+FIXES['T-27'] = 'First version of this scan flagged the word "secrets" in requirements.csv (false positive). Rewritten to look for secret-like values (key=value with 8+ characters, private key headers, known token prefixes) instead of words.';
+FIXES['T-20'] = 'First version ran at desktop width where the menu button is hidden (test error, not a site defect). Test now runs at 375 px.';
+FIXES['T-18'] = 'Defect found by agentic review and confirmed in the browser: between 720 and 899 px the language buttons were pushed off screen (right edge 898 px in a 720 px window) and hidden by overflow-x:hidden. Fix: inline navigation only from 1040 px, overflow-x:hidden removed. The earlier no-scroll check passed only because of that hiding.';
 const SECTIONS = ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy'];
 
 (async () => {
@@ -275,6 +278,45 @@ const SECTIONS = ['intro', 'education', 'subjects', 'activities', 'projects', 'p
     return { ok: l === 'ru' && page.errors.length === 0, actual: `lang=${l}; page errors=${page.errors.length}` };
   });
 
+  const tHeader = async (page) => {
+    const bad = []; let checked = 0;
+    for (const w of [320, 375, 600, 720, 768, 900, 1024, 1040, 1280]) {
+      await page.setViewportSize({ width: w, height: 700 });
+      for (const l of ['kk', 'ru', 'en']) {
+        await open(page, `?lang=${l}`); checked += 1;
+        const m = await page.evaluate(() => { const r = document.querySelector('.lang').getBoundingClientRect(); const d = document.documentElement; return { right: r.right, left: r.left, vw: d.clientWidth, sw: d.scrollWidth }; });
+        if (m.right > m.vw + 0.5 || m.left < 0 || m.sw > m.vw) { bad.push(`${l}@${w}: lang buttons ${Math.round(m.left)}..${Math.round(m.right)} of ${m.vw}, scrollWidth ${m.sw}`); }
+      }
+    }
+    await page.setViewportSize({ width: 768, height: 700 }); await open(page, '?lang=ru');
+    return { ok: bad.length === 0, actual: `${checked} width/language combinations checked (320 to 1280 px); problems: ${bad.length ? bad.join('; ') : 'none'}` };
+  };
+  await test('AC-12', 'responsive', 'For widths 320, 375, 600, 720, 768, 900, 1024, 1040, 1280 and each language check that the three language buttons are fully inside the window and the page has no horizontal scroll', 'Language buttons always reachable; no horizontal scroll', tHeader);
+  await test('AC-04', 'language', 'Open /?lang=kk, click RU, reload', 'The address bar follows the choice, so the page stays Russian after reload', async (page) => {
+    await open(page, '?lang=kk'); await page.click('[data-testid="lang-ru"]'); await page.reload({ waitUntil: 'load' });
+    const l = await lang(page); const url = page.url();
+    return { ok: l === 'ru' && url.includes('lang=ru'), actual: `after reload lang=${l}; url ends with ${url.slice(url.indexOf('?'))}` };
+  });
+  const tEsc = async (page) => {
+    await open(page); await page.click('[data-testid="menu"]'); await page.keyboard.press('Escape');
+    const closed = !(await page.isVisible('#site-nav')); const focus = await page.evaluate(() => document.activeElement.getAttribute('data-testid'));
+    return { ok: closed && focus === 'menu', actual: `menu closed=${closed}; focused element data-testid=${focus}` };
+  };
+  tEsc.opts = mobile;
+  await test('AC-07', 'accessibility', 'At 375 px open the menu, press Escape', 'Menu closes and focus returns to the menu button', tEsc);
+  await test('', 'content', 'Compare the English text written in index.html with the en dictionary for every data-i18n element', 'Both copies are identical, so the no-JavaScript fallback never drifts from the dictionary', async (page) => {
+    await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
+    await page.route('**/js/app.js', (route) => route.abort());
+    await page.goto(BASE + '?lang=en', { waitUntil: 'load' });
+    const diffs = await page.evaluate(() => [...document.querySelectorAll('[data-i18n]')].filter((e) => e.textContent.trim() !== window.I18N.en[e.getAttribute('data-i18n')]).map((e) => e.getAttribute('data-i18n')));
+    return { ok: diffs.length === 0, actual: `${await page.evaluate(() => document.querySelectorAll('[data-i18n]').length)} elements compared (app.js blocked); differences: ${diffs.length ? diffs.join(', ') : 'none'}` };
+  });
+  await test('', 'accessibility', 'Tab to the language button KK and look at its focus ring', 'Focus ring is not clipped by the button group', async (page) => {
+    await open(page); await page.keyboard.press('Tab'); await page.focus('[data-testid="lang-kk"]');
+    const o = await page.evaluate(() => { const e = document.querySelector('[data-testid="lang-kk"]'); const cs = getComputedStyle(e); return { off: cs.outlineOffset, w: cs.outlineWidth }; });
+    return { ok: parseInt(o.off, 10) < 0, actual: `outline ${o.w}, offset ${o.off} (negative offset keeps the ring inside the overflow-hidden group)` };
+  });
+
   // ---- extra tests without AC ----
   await test('', 'links', 'Request every local href/src found in index.html', 'Every internal link, script, stylesheet and image returns 200', async (page) => {
     await open(page);
@@ -313,10 +355,10 @@ const SECTIONS = ['intro', 'education', 'subjects', 'activities', 'projects', 'p
       (function walk(d) { for (const f of fs.readdirSync(d)) { if (['node_modules', '.git'].includes(f)) { continue; } const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { walk(p); } else if (/\.(html|css|js|md|json|csv|txt|mmd|puml|svg|htaccess)$/.test(f) || f === '.htaccess') { files.push(p); } } })(ROOT);
       const hits = [];
       for (const f of files) {
-        if (f.endsWith(path.join('tests', 'run-tests.js')) || f.includes(path.join('docs', 'tests'))) { continue; }
+        if (f.endsWith(path.join('tests', 'run-tests.js'))) { continue; }
         const t = fs.readFileSync(f, 'utf8');
         const rel = path.relative(ROOT, f);
-        if (/(api[_-]?key|secret|passwd|password\s*[:=]|token\s*[:=]|-----BEGIN)/i.test(t) && !/AGENTS|README|04_testing|06_deployment|02_content|01_requirements|05_ai_review|exchange|Report|submission/.test(rel)) { hits.push(rel + ': secret-like word'); }
+        if (/((api[_-]?key|secret|passwd|password|token)["']?\s*[:=]\s*["'][A-Za-z0-9\/+_.-]{8,}["'])|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}/i.test(t)) { hits.push(rel + ': secret-like value'); }
         if (/["'(]http:\/\/(?!www\.w3\.org)/.test(t) && rel.startsWith('src')) { hits.push(rel + ': http:// URL'); }
         if (/(\+7|8)[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}/.test(t)) { hits.push(rel + ': phone-like number'); }
       }
