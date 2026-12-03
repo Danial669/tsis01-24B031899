@@ -1,1 +1,51 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch between Kazakh, Russian and English on every main page, and the page language (html lang, title, description) changes with it",high,1
+FR-02,FR,,"Home section shows the owner's name, role and a short introduction",high,1
+FR-03,FR,,"Education section shows KBTU, the school and major, and the previous high school",high,1
+FR-04,FR,,Subjects section lists completed subjects with a short accurate description of each,high,1
+FR-05,FR,,Interests and activities section lists hobbies and activities,medium,1
+FR-06,FR,,"Projects section shows projects, with links only when safe to publish",medium,2
+FR-07,FR,,Future plans section describes study or career plans,medium,1
+FR-08,FR,,Contact section gives an email link and a copy button without exposing other personal data,high,2
+FR-09,FR,,Privacy statement explains what is published and what is not,high,1
+FR-10,FR,,"Visitor can reach every section from the navigation, including a menu on small screens",high,1
+FR-11,FR,,A missing page shows a friendly trilingual 404 page with a link home,low,2
+NFR-01,NFR,,"Responsive: no horizontal scrolling at 375 px width, usable from 320 px to desktop",high,1
+NFR-02,NFR,,"Accessibility: alt text on images, named buttons, keyboard access with visible focus, skip link, contrast of at least 4.5:1, correct lang attribute",high,2
+NFR-03,NFR,,"Privacy: no phone number, home address, grades, documents, cookies or trackers",high,1
+NFR-04,NFR,,"Security: HTTPS only, no external requests, Content-Security-Policy, no secrets in the public repository",high,2
+NFR-05,NFR,,"Performance: whole page under 200 KB, no framework, no external fonts",medium,2
+NFR-06,NFR,,"Maintainability: text separated from layout in translations.js, plain HTML/CSS/JS without build step, README and AGENTS.md describe commands and conventions",medium,1
+NFR-07,NFR,,Compatibility: current Chromium-based browsers (tested); Firefox and Safari checked manually,medium,2
+NFR-08,NFR,,Reliability: the site still works when localStorage is blocked or JavaScript text loading fails (English text stays in the HTML),medium,2
+US-01,US,FR-01,As a Russian-speaking visitor I want to read the site in Russian,high,1
+US-02,US,FR-01,As a Kazakh-speaking visitor I want to read the site in Kazakh,high,1
+US-03,US,FR-01,As an English-speaking visitor I want to return to English after using another language,high,1
+US-04,US,FR-01,As a returning visitor I want my language to be remembered and shareable,medium,2
+US-05,US,FR-10,"As a visitor I want to jump to any section from the navigation, also on a phone",high,1
+US-06,US,FR-03,As a reader I want to see where the author studies and studied before,high,1
+US-07,US,FR-04,As a reader I want to see which subjects the author completed,high,1
+US-08,US,FR-08,As a visitor I want an easy way to contact the author,high,2
+US-09,US,NFR-01,As a mobile visitor I want the page to fit my screen,high,1
+US-10,US,FR-09,As a privacy-conscious author I want the site to say what it publishes and to publish no private data,high,1
+US-11,US,NFR-02,As a visitor using assistive technology I want a properly structured page,high,2
+US-12,US,FR-11,As a visitor who follows a wrong link I want a clear message,low,2
+US-13,US,NFR-04,As the owner I want the site to load only from its own HTTPS origin,high,2
+US-14,US,NFR-08,As a visitor with blocked browser storage I want the site to still work,medium,2
+AC-01,AC,US-01,"Given the home page, When I select RU, Then html lang is ru and all visible text, including section labels, is Russian",high,1
+AC-02,AC,US-02,"Given the home page, When I select KK, Then html lang is kk and all visible text, including section labels, is Kazakh",high,1
+AC-03,AC,US-03,"Given the page is in Kazakh, When I select EN, Then html lang is en and the text is English",high,1
+AC-04,AC,US-04,"Given I selected RU, When I reload the page, Then the page is still Russian",medium,2
+AC-05,AC,US-04,"Given a link ending in ?lang=kk, When I open it, Then the page is in Kazakh",medium,2
+AC-06,AC,US-05,"Given the desktop page, When I click each navigation link, Then its section scrolls into view and all 8 sections exist",high,1
+AC-07,AC,US-05,"Given a 375 px screen, When I tap the menu button and then a link, Then the menu opens and closes and the section is shown",high,1
+AC-08,AC,US-06,"Given any language, When I read Education, Then I see the university, major and Shymkent school in that language",high,1
+AC-09,AC,US-07,"Given any language, When I read Subjects, Then I see 6 subject cards with non-empty descriptions and all three languages have the same text keys",high,1
+AC-10,AC,US-08,"Given the Contact section, When I look at the email link, Then it is a mailto link with the published address only",high,2
+AC-11,AC,US-08,"Given the Contact section in Russian, When I press Copy, Then the address is copied and a Russian confirmation appears",high,2
+AC-12,AC,US-09,"Given a 375 px wide screen, When I open the page in kk, ru and en, Then there is no horizontal scrolling",high,1
+AC-13,AC,US-10,"Given any language, When I read the Privacy section, Then it is present and the page contains no phone number and sets no cookies",high,1
+AC-14,AC,US-11,"Given the page, When I inspect it, Then every image has alt text, every button has a name, there is one h1, charset and viewport are set and each language has its own title",high,2
+AC-15,AC,US-12,"Given a URL that does not exist, When I open it, Then the server answers 404 and the page offers a link home in three languages",low,2
+AC-16,AC,US-13,"Given the page loads, When I list network requests, Then all are same-origin, none uses plain http to another host, there are no console errors and a CSP is present",high,2
+AC-17,AC,US-14,"Given localStorage throws an error, When I open the page and select RU, Then the language changes and no JavaScript error appears",medium,2
