@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant A as app.js
+    participant T as translations.js (I18N)
+    participant S as localStorage
+
+    V->>B: Open site (optionally ?lang=kk)
+    B->>A: DOMContentLoaded (scripts are deferred)
+    A->>A: pickInitialLang(): URL param, stored value, browser language, default en
+    A->>T: read dictionary for chosen language
+    T-->>A: texts, title, description
+    A->>B: set html lang, document.title, meta description
+    A->>B: replace text of every [data-i18n], aria-label and alt
+    V->>B: Click RU button (data-testid=lang-ru)
+    B->>A: click event
+    A->>T: read ru dictionary (missing key falls back to en)
+    A->>B: update html lang=ru, title, texts, aria-pressed
+    A->>S: try to save "site-lang=ru"
+    alt storage blocked
+        S-->>A: error caught, ignored
+        Note over A,B: Page stays Russian until reload
+    else storage works
+        S-->>A: saved
+    end

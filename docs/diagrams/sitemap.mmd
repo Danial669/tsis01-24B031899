@@ -1,0 +1,13 @@
+flowchart TD
+    Home["index.html (single page)"]
+    Home --> S1["#intro: name, role, short introduction"]
+    Home --> S2["#education: KBTU, major, previous school"]
+    Home --> S3["#subjects: 6 completed subjects"]
+    Home --> S4["#activities: interests"]
+    Home --> S5["#projects: University system"]
+    Home --> S6["#plans: future plans"]
+    Home --> S7["#contact: email + copy"]
+    Home --> S8["#privacy: privacy statement"]
+    Home -.-> NF["404.html (any missing URL)"]
+    NF -.->|link| Home
+    Home --- L["Language buttons KK / RU / EN in the header on every view"]

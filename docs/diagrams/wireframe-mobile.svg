@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 720" width="375" height="720" font-family="monospace" font-size="13">
+  <title>Mobile wireframe 375 px, low fidelity</title>
+  <rect width="375" height="720" fill="#fff" stroke="#333"/>
+  <rect width="375" height="56" fill="#eee" stroke="#333"/>
+  <text x="16" y="34">&gt;_ dm</text>
+  <rect x="190" y="8" width="120" height="40" fill="#fff" stroke="#333"/><text x="202" y="33">KK | RU | EN</text>
+  <rect x="318" y="8" width="44" height="40" fill="#fff" stroke="#333"/><text x="330" y="34">☰</text>
+  <rect x="16" y="64" width="343" height="120" fill="#f7f7f7" stroke="#999" stroke-dasharray="4"/>
+  <text x="26" y="86">menu panel (opens under header)</text>
+  <text x="26" y="110">Education · Subjects · Interests ...</text>
+  <text x="16" y="220">Personal website · KBTU</text>
+  <text x="16" y="256" font-size="24">Daniyal Mukhtarbek</text>
+  <text x="16" y="282">Role line</text>
+  <rect x="16" y="296" width="343" height="56" fill="none" stroke="#999" stroke-dasharray="4"/><text x="26" y="328">short introduction</text>
+  <rect x="16" y="366" width="120" height="40" fill="#ddd" stroke="#333"/><text x="28" y="391">Contact</text>
+  <rect x="146" y="366" width="140" height="40" fill="#fff" stroke="#333"/><text x="158" y="391">Subjects</text>
+  <rect x="16" y="426" width="90" height="90" fill="#eee" stroke="#333"/><text x="44" y="478">DM</text>
+  <rect x="16" y="530" width="343" height="90" fill="#f7f7f7" stroke="#333"/><text x="26" y="560">$ terminal (decorative)</text>
+  <text x="16" y="660">Sections stack in one column:</text>
+  <text x="16" y="682">education, subjects, interests, ...</text>
+</svg>

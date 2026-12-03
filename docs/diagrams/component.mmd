@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Browser
+        HTML["index.html<br/>semantic sections with data-section and data-i18n"]
+        CSS["css/style.css<br/>tokens, layout, components, motion rules"]
+        subgraph JS["JavaScript (no dependencies)"]
+            TR["js/translations.js<br/>window.I18N: kk, ru, en"]
+            APP["js/app.js<br/>language, menu, copy email, reveal"]
+        end
+        LS[("localStorage<br/>site-lang")]
+    end
+    ASSETS["assets/<br/>monogram.svg, favicon.svg"]
+    NF["404.html"]
+    HT[".htaccess<br/>ErrorDocument, headers"]
+
+    HTML --> CSS
+    HTML --> TR
+    HTML --> APP
+    HTML --> ASSETS
+    APP -->|reads| TR
+    APP -->|updates DOM of| HTML
+    APP <-->|try/catch| LS
+    HT --> NF
+    NF --> CSS
