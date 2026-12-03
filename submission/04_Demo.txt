@@ -1,4 +1,4 @@
-URL: https://
+URL: https://<your-subdomain>.freedev.app
 Commit: v1.0
-Test credentials: see submission form / not required
-Known limitations:
+Test credentials: not required (the site has no login)
+Known limitations: Only Chromium was tested automatically; Firefox and Safari were not tested. Kazakh and Russian text depends on JavaScript, the HTML fallback is English. No photo and no achievements are published. Free hosting has no uptime guarantee.

@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/<github-username>/tsis01-24B031899
+Vibe platform project: https://claude.ai/code/session_014FpMDsSjKCeg22ccY1nnVA
