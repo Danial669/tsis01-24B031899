@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Daniyal Mukhtarbek — personal website</title>
+  <meta name="description" content="Daniyal Mukhtarbek is an Information Systems student at KBTU. Education, subjects, interests, projects, plans and contact.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/translations.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#intro" aria-label="Daniyal Mukhtarbek">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-name">dm</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main" data-i18n-aria="ui.nav">
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#subjects" data-i18n="nav.subjects">Subjects</a>
+        <a href="#activities" data-i18n="nav.activities">Interests</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#plans" data-i18n="nav.plans">Plans</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      </nav>
+
+      <div class="tools">
+        <div class="lang" role="group" aria-label="Language" data-i18n-aria="ui.lang">
+          <button type="button" class="lang-btn" data-testid="lang-kk" data-lang="kk" lang="kk" aria-pressed="false">KK</button>
+          <button type="button" class="lang-btn" data-testid="lang-ru" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-testid="lang-en" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        </div>
+        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-aria="ui.menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="intro" data-section="intro" aria-labelledby="intro-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="intro.eyebrow">Personal website · KBTU</p>
+          <h1 id="intro-title" data-i18n="intro.name">Daniyal Mukhtarbek</h1>
+          <p class="role" data-i18n="intro.role">Information Systems student at KBTU</p>
+          <p class="lead" data-i18n="intro.lead">I am learning databases, web programming and computer networks. This site is a short introduction to me.</p>
+          <p class="cta">
+            <a class="btn primary" href="#contact" data-i18n="intro.cta1">Contact me</a>
+            <a class="btn" href="#subjects" data-i18n="intro.cta2">See my subjects</a>
+          </p>
+        </div>
+
+        <div class="hero-side">
+          <img class="mono" src="assets/monogram.svg" width="120" height="120" alt="Monogram with the letters DM, a graphic made by the author" data-i18n-alt="intro.monoAlt">
+          <div class="term" aria-hidden="true">
+            <p class="term-line l1"><span class="prompt">$</span> whoami</p>
+            <p class="term-out l2">daniyal</p>
+            <p class="term-line l3"><span class="prompt">$</span> cat education.txt</p>
+            <p class="term-out l4" data-i18n="intro.term1">Information Systems @ KBTU</p>
+            <p class="term-line l5"><span class="prompt">$</span> ls interests/</p>
+            <p class="term-out l6" data-i18n="intro.term2">gaming  music  anime  sport</p>
+            <p class="term-line l7"><span class="prompt">$</span> <span class="cursor"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education" data-section="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <p class="idx" data-i18n="idx.education">01 / education</p>
+        <h2 id="education-title" data-i18n="education.title">Education</h2>
+        <div class="grid two">
+          <article class="card reveal">
+            <h3 data-i18n="education.uniLabel">University</h3>
+            <p class="strong" data-i18n="education.uni">Kazakh-British Technical University (KBTU)</p>
+            <p data-i18n="education.unit">School of Information Technology and Engineering</p>
+            <p data-i18n="education.major">Major: Information Systems</p>
+          </article>
+          <article class="card reveal">
+            <h3 data-i18n="education.schoolLabel">Previous school</h3>
+            <p class="strong" data-i18n="education.school">Specialized boarding school (internat) No. 2</p>
+            <p data-i18n="education.city">Shymkent, Kazakhstan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="subjects" data-section="subjects" aria-labelledby="subjects-title">
+      <div class="wrap">
+        <p class="idx" data-i18n="idx.subjects">02 / subjects</p>
+        <h2 id="subjects-title" data-i18n="subjects.title">Completed subjects</h2>
+        <p class="sub" data-i18n="subjects.sub">University subjects I have completed and what I learned in each.</p>
+        <ol class="grid three list-reset">
+          <li class="card reveal"><h3 data-i18n="subjects.s1.name">Principles of Programming 1</h3><p data-i18n="subjects.s1.text">Writing code in C++.</p></li>
+          <li class="card reveal"><h3 data-i18n="subjects.s2.name">Databases</h3><p data-i18n="subjects.s2.text">Working with PostgreSQL.</p></li>
+          <li class="card reveal"><h3 data-i18n="subjects.s3.name">Web Programming</h3><p data-i18n="subjects.s3.text">Building a website with a front end and a back end.</p></li>
+          <li class="card reveal"><h3 data-i18n="subjects.s4.name">Principles of Programming 2</h3><p data-i18n="subjects.s4.text">Creating a game in Python.</p></li>
+          <li class="card reveal"><h3 data-i18n="subjects.s5.name">IT Infrastructure and Computer Networks</h3><p data-i18n="subjects.s5.text">Learning the basics of networking.</p></li>
+          <li class="card reveal"><h3 data-i18n="subjects.s6.name">Object-Oriented Programming</h3><p data-i18n="subjects.s6.text">Writing clean code.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="activities" data-section="activities" aria-labelledby="activities-title">
+      <div class="wrap">
+        <p class="idx" data-i18n="idx.activities">03 / interests</p>
+        <h2 id="activities-title" data-i18n="activities.title">Interests and activities</h2>
+        <p class="sub" data-i18n="activities.sub">What I enjoy in my free time.</p>
+        <ul class="chips list-reset">
+          <li class="chip reveal" data-i18n="activities.gaming">Gaming</li>
+          <li class="chip reveal" data-i18n="activities.music">Music</li>
+          <li class="chip reveal" data-i18n="activities.anime">Anime</li>
+          <li class="chip reveal" data-i18n="activities.sport">Sport</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="projects" data-section="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <p class="idx" data-i18n="idx.projects">04 / projects</p>
+        <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
+        <article class="card reveal">
+          <p class="tag" data-i18n="projects.tag">Study project</p>
+          <h3 data-i18n="projects.p1.name">University system</h3>
+          <p data-i18n="projects.p1.text">A university information system, an analogue of the KBTU WSP portal.</p>
+          <p class="muted" data-i18n="projects.p1.link">There is no public link.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="plans" data-section="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <p class="idx" data-i18n="idx.plans">05 / plans</p>
+        <h2 id="plans-title" data-i18n="plans.title">Future plans</h2>
+        <p class="plan reveal" data-i18n="plans.text">After graduation I plan to start working in IT.</p>
+      </div>
+    </section>
+
+    <section class="block" id="contact" data-section="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="idx" data-i18n="idx.contact">06 / contact</p>
+        <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.text">You can write to me by email:</p>
+        <p class="mail">
+          <a class="mail-link" href="mailto:muhtarbekdanial@gmail.com">muhtarbekdanial@gmail.com</a>
+          <button type="button" class="btn small" id="copy-mail" data-i18n="contact.copy">Copy</button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="block" id="privacy" data-section="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <p class="idx" data-i18n="idx.privacy">07 / privacy</p>
+        <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
+        <p data-i18n="privacy.text">This site shows only what I chose to publish: my name, study, school, interests and email. I do not publish a phone number, home address, grades or documents. The site has no cookies, trackers or forms. The language you choose is stored only in your own browser.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.text">© 2026 Daniyal Mukhtarbek. Built with AI assistance and reviewed by the author.</p>
+    </div>
+  </footer>
+</body>
+</html>
