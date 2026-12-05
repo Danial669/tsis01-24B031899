@@ -1,2 +1,3 @@
-Repository: https://github.com/<github-username>/tsis01-24B031899
-Vibe platform project: https://claude.ai/code/session_014FpMDsSjKCeg22ccY1nnVA
+Repository: https://github.com/Danial669/tsis01-24B031899
+Vibe platforms: Claude (initial prototype) and ChatGPT Codex (redesign, hosting and verification).
+AI project evidence: ai/ and submission/03_AI_Evidence.pdf. Private session link can be provided to the teacher by the student if required.
