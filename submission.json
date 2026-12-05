@@ -14,7 +14,7 @@
   ],
   "has_auth": false,
   "known_limitations": [
-    "New design checked in the in-app browser on 2026-12-05; mobile viewport and independent user tests remain pending.",
+    "Verified in ChatGPT in-app browser at desktop and 375 px width; independent user and other browser checks remain pending.",
     "No achievements or personal photo published.",
     "Free hosting has no uptime guarantee."
   ]
