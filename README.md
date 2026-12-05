@@ -11,8 +11,8 @@ Personal website of a KBTU student in Kazakh, Russian and English, built with an
 
 ## Links
 
-- Website (HTTPS): _fill in after deployment, same value as `site_url` in `submission.json`_
-- Repository: `https://github.com/<github-username>/tsis01-24B031899`
+- Website (HTTPS): https://din.infinityfree.me/
+- Repository: `https://github.com/Danial669/tsis01-24B031899`
 - Release: tag `v1.0`
 - Vibe coding platform: Claude (claude.ai), see `submission/02_Source.txt`
 
@@ -62,3 +62,6 @@ submission/          01_Report.pdf, 02_Source.txt, 03_AI_Evidence.pdf, 04_Demo.t
 
 > This repository is public. Never commit passwords, tokens, test logins or private data.
 > Every hosting platform and public URL used in this project must work over HTTPS.
+
+## December 5 redesign
+The live site uses src/index.html, src/kk.html, src/ru.html, src/style.css and src/language.js. Previous implementation and test artifacts remain in the repository history for evidence. See docs/04_testing.md for hosted verification.
