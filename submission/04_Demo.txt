@@ -1,5 +1,5 @@
 URL: https://din.infinityfree.me/
 Repository: https://github.com/Danial669/tsis01-24B031899
-Release: v1.0 pending final verification
+Release: v1.0 pending final submission packaging
 Test credentials: not required
-Known limitations: mobile and independent user checks pending.
+Known limitations: independent user and cross-browser tests pending.
