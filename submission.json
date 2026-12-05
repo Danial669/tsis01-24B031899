@@ -2,10 +2,10 @@
   "student_id": "24B031899",
   "full_name": "Mukhtarbek Daniyal",
   "group": "thu 14:00-16:50",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "site_url": "https://din.infinityfree.me/",
+  "repo_url": "https://github.com/Danial669/tsis01-24B031899",
   "release_tag": "v1.0",
-  "vibe_platform": "Claude (claude.ai)",
+  "vibe_platform": "Claude and ChatGPT Codex",
   "vibe_project_url": "https://claude.ai/code/session_014FpMDsSjKCeg22ccY1nnVA",
   "languages": [
     "kk",
@@ -14,9 +14,8 @@
   ],
   "has_auth": false,
   "known_limitations": [
-    "Only Chromium was tested automatically; Firefox and Safari were not tested",
-    "Kazakh and Russian text depends on JavaScript; the HTML fallback is English",
-    "No photo and no achievements are published",
-    "Free hosting has no uptime guarantee"
+    "New design checked in the in-app browser on 2026-12-05; mobile viewport and independent user tests remain pending.",
+    "No achievements or personal photo published.",
+    "Free hosting has no uptime guarantee."
   ]
 }
