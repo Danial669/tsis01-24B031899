@@ -82,3 +82,6 @@ Only one value is stored: `site-lang` in the visitor's own `localStorage`. Reads
 ## Reused components
 
 None. No photo, icon set, font file, library or template is reused. The monogram and favicon are own SVG code. System fonts are provided by the visitor's operating system and are not distributed with the site. See `../LICENSES.md`.
+
+## Revised design (5 December 2026)
+The preceding design is the initial Claude version. The current implementation uses index.html (English default), kk.html and ru.html, a shared style.css and language.js to preserve the current section fragment. The visual design is cream, forest green and a CSS course-record illustration. At 760px and below, the hero and education/about columns stack, while navigation wraps. The independent pages serve localized text and metadata without JavaScript; the trade-off is duplicated HTML structure. Contact is a mailto link. No private storage, external assets, authentication or analytics are required.
