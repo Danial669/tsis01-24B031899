@@ -1,4 +1,5 @@
-URL: https://<your-subdomain>.freedev.app
-Commit: v1.0
-Test credentials: not required (the site has no login)
-Known limitations: Only Chromium was tested automatically; Firefox and Safari were not tested. Kazakh and Russian text depends on JavaScript, the HTML fallback is English. No photo and no achievements are published. Free hosting has no uptime guarantee.
+URL: https://din.infinityfree.me/
+Repository: https://github.com/Danial669/tsis01-24B031899
+Release: v1.0 pending final verification
+Test credentials: not required
+Known limitations: mobile and independent user checks pending.
