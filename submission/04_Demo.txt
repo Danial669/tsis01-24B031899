@@ -1,5 +1,4 @@
 URL: https://din.infinityfree.me/
-Repository: https://github.com/Danial669/tsis01-24B031899
-Release: v1.0 pending final submission packaging
+Commit: v1.0
 Test credentials: not required
-Known limitations: independent user and cross-browser tests pending.
+Known limitations: independent user and cross-browser testing and teacher feedback remain pending. All three language pages and mandatory grading markers verified on the hosted site.
